@@ -71,10 +71,10 @@ def main():
         raise ValueError("Incomplete seven-objective grid; missing values: " +
                          str(missing[missing > 0].to_dict()))
     if "Data_status" in data and not a.allow_unverified:
-        bad = ~data.Data_status.fillna("").astype(str).str.lower().str.contains(
-            "reported value")
-        if bad.any():
-            raise ValueError(f"{int(bad.sum())} rows are not source-verified; sorting blocked.")
+        status = data.Data_status.fillna("").astype(str).str.strip().str.lower()
+        good = status.eq("verified") | status.str.startswith("verified;")
+        if not good.all():
+            raise ValueError(f"{int((~good).sum())} rows are not explicitly marked verified; sorting blocked.")
     result = non_dominated_sort(data)
     out = Path(a.output_dir); out.mkdir(parents=True, exist_ok=True)
     result.to_csv(out / "pareto_all_fronts.csv", index=False)
