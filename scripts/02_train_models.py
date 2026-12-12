@@ -75,6 +75,16 @@ def load_and_validate(path: Path, target: str, allow_preliminary: bool) -> pd.Da
     if missing_columns:
         raise ValueError(f"Missing required columns: {missing_columns}")
 
+    if "Data_status" in frame.columns:
+        status_text = frame["Data_status"].fillna("").astype(str).str.lower()
+        flagged = status_text.str.contains("verify|discrepancy|not verified|unverified", regex=True)
+        if flagged.any() and not allow_preliminary:
+            raise ValueError(
+                f"{int(flagged.sum())} rows carry source-verification notes. "
+                "Resolve them against the original records, or use --allow-preliminary "
+                "for explicitly exploratory analysis."
+            )
+
     frame = frame[required].copy()
     for column in FEATURES + [target]:
         frame[column] = pd.to_numeric(frame[column], errors="coerce")
