@@ -123,3 +123,38 @@ This document is based on the corresponding modelling and validation description
 - Exact fold assignments and saved out-of-fold predictions.
 
 Do not infer missing observations, replace missing values with zero, or interpolate untested composition–fibre–age combinations when reconstructing the experimental dataset.
+
+## 10. Executable permutation sensitivity and non-dominated sorting
+
+The repository includes `scripts/04_permutation_sensitivity.py` and
+`scripts/05_pareto_sorting.py`.
+
+The permutation script follows Section 3.7: RF is fitted on each four-composition
+LOMO training partition; each of the three predictors is independently shuffled
+30 times; and the decrease in training-fold R² is summarized across the five
+LOMO folds as mean ± SD. A separate full-data 50-repeat calculation is retained
+as a descriptive check. These are in-sample sensitivity diagnostics, not
+out-of-sample importance or causal effects. Independent permutation of fibre
+dosage and age can create unmeasured combinations in the incomplete experimental
+design.
+
+The Pareto script follows Section 3.8. It maximizes compressive, split-tensile,
+and flexural strengths and minimizes RCPT charge, water absorption, acid-attack
+weight loss, and acid-attack compressive-strength loss. It uses weak inequalities
+on all objectives and at least one strict inequality for dominance; identical
+objective vectors do not dominate each other. Sorting is performed on the
+measured point values without normalization, tolerance, or uncertainty bands.
+The script requires 25 complete, source-verified 28-day rows and therefore
+correctly refuses to produce a result from the current partial workbook.
+
+Commands:
+
+```bash
+python scripts/04_permutation_sensitivity.py --input data/processed/RESPONSE.csv --target TARGET_COLUMN
+python scripts/05_pareto_sorting.py --input data/FA_GGBS_Geopolymer_Concrete_Verified_Dataset_v1.xlsx
+```
+
+Run the permutation analysis separately for each response with complete,
+source-verified observations. Do not use the partial 28-day extract to stand in
+for the full multi-age response dataset. The current repository still lacks the
+complete 265-response dataset and verified 326-entry inventory.
