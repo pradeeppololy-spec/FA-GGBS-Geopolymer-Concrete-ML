@@ -41,9 +41,9 @@ def main():
     p.add_argument("--data-dir", default="data")
     a = p.parse_args()
     root = Path(a.data_dir)
-    gpc = check_file(root/"gpc_model_observations.csv", GPC_REQUIRED, 265, "GPC model data")
-    bond = check_file(root/"gpc_bond_strength.csv", BOND_REQUIRED, 15, "GPC bond data")
-    m45 = check_file(root/"m45_reference_observations.csv", M45_REQUIRED, 46, "M45 reference data")
+    gpc = check_file(root/"gpc_model_observations.csv.gz", GPC_REQUIRED, 265, "GPC model data")
+    bond = check_file(root/"gpc_bond_strength.csv.gz", BOND_REQUIRED, 15, "GPC bond data")
+    m45 = check_file(root/"m45_reference_observations.csv.gz", M45_REQUIRED, 46, "M45 reference data")
     actual_gpc = gpc.response_code.value_counts().to_dict()
     actual_m45 = m45.response_code.value_counts().to_dict()
     if actual_gpc != GPC_COUNTS:
