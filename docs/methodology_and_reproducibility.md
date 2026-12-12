@@ -6,7 +6,7 @@ This document records the modelling and validation procedure described in the re
 
 The analysis compares Random Forest (RF) and Gaussian Process Regression (GPR) for ambient-cured steel-fibre-reinforced fly ash–ground granulated blast-furnace slag (FA–GGBS) geopolymer concrete.
 
-> **Reproducibility status:** This document describes the procedure reported in the manuscript. It does not claim that executable scripts, complete source data, or a fully validated end-to-end reproduction package are already deposited in this repository.
+> **Reproducibility status:** The repository contains executable dataset-audit and response-export scripts plus an RF/GPR validation framework. The complete source dataset and the full permutation-importance and non-dominated-sorting reproduction workflow are not yet deposited. The package must not be described as a complete reproduction until those items are verified.
 
 ## 2. Dataset structure and modelling variables
 
