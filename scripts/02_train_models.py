@@ -84,6 +84,14 @@ def load_and_validate(path: Path, target: str, allow_preliminary: bool) -> pd.Da
                 "Resolve them against the original records, or use --allow-preliminary "
                 "for explicitly exploratory analysis."
             )
+    if "verification_status" in frame.columns:
+        not_verified = ~frame["verification_status"].fillna("").astype(str).str.lower().eq("verified")
+        if not_verified.any() and not allow_preliminary:
+            raise ValueError(
+                f"{int(not_verified.sum())} rows are transcribed but not independently verified. "
+                "Resolve against the original laboratory records, or use --allow-preliminary "
+                "for explicitly exploratory analysis."
+            )
 
     frame = frame[required].copy()
     for column in FEATURES + [target]:
