@@ -1,8 +1,10 @@
 # Processed response-specific extracts
 
-These CSV files were generated from the workbook
-`../FA_GGBS_Geopolymer_Concrete_Verified_Dataset_v1.xlsx` using
-`../../scripts/03_export_response_datasets.py`.
+Generate these CSV files from the workbook by running
+`data/FA_GGBS_Geopolymer_Concrete_Verified_Dataset_v1.xlsx` using
+`python scripts/03_export_response_datasets.py` from the repository root. The
+CSV files are generated locally under `data/processed/`; they are not committed
+as a separate data release in this repository version.
 
 ## Important
 
