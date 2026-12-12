@@ -12,7 +12,8 @@ GPC_REQUIRED = ["record_id", "Mix_ID", "FA_replacement_pct", "GGBS_replacement_p
 BOND_REQUIRED = ["record_id", "Mix_ID", "FA_replacement_pct", "GGBS_replacement_pct",
  "Steel_fibre_volume_pct", "Curing_age_days", "response_code", "response_name",
  "value", "unit", "source_table", "source_page", "verification_status", "verification_note"]
-M45_REQUIRED = ["record_id", "material_system", "response_code", "value", "unit",
+M45_REQUIRED = ["record_id", "Mix_ID", "material_system", "Steel_fibre_volume_pct",
+ "Curing_age_days", "response_code", "response_name", "value", "unit",
  "source_table", "source_page", "verification_status", "verification_note"]
 
 def check_file(path, required, expected_rows, label):
