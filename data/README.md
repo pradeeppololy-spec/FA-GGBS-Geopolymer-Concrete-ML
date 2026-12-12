@@ -37,7 +37,7 @@ The uploaded workbook is a partial extraction. It does **not** yet contain the c
 ## Verification and limitations
 
 - Values were transcribed from the available thesis tables and manuscript information where identifiable.
-- Some reported values differ between source tables. Such discrepancies require checking against the original experimental records; they should not be silently reconciled.
+- Some reported values differ between source tables. For example, the manuscript's 28-day compressive-strength grid lists 60.10 MPa for FA0-GGBS100 at 0% fibre, while thesis Table 5.1 lists 60.23 MPa for the same condition. The workbook retains the thesis value and flags source-level verification; this discrepancy must be resolved by the authors against the original laboratory record before final model fitting. Such discrepancies must not be silently reconciled.
 - Some flexural-strength combinations are not available in the extracted source material and are left blank rather than estimated.
 - Raw specimen-level readings and consistent replicate counts were not available for all results.
 - Untested composition, fibre, or curing-age combinations are not to be interpreted as zero or filled by interpolation.
