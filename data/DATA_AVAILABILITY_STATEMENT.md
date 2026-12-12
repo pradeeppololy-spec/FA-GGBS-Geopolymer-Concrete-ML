@@ -1,33 +1,31 @@
 # Data availability
 
-## Manuscript-ready statement (for use after the complete deposit is published)
+## Manuscript-ready statement (use only when the full deposit is complete)
 
 **Data availability:** The processed modelling dataset, comprising the 265 GPC observations used for regression and sorting and the verified 326-entry dataset inventory, together with the Python scripts required to reproduce leave-one-composition-group-out (LOMO) and leave-one-fibre-level-out (LOFO) validation, permutation-sensitivity analysis, and 28-day non-dominated sorting, will be deposited in a public repository before publication, subject to institutional requirements governing the underlying laboratory records. The repository name, persistent version-specific DOI, and access link will be provided in the final published article.
 
-**Important:** Use this future-tense statement only while the complete deposit is being prepared. Once the files have been deposited and checked, replace it with an availability statement that identifies the actual repository record, version, DOI, and access link. Do not describe the dataset as verified or the analyses as reproducible until the source records, scripts, and outputs have been checked.
+Use this future-tense statement only while the complete deposit is being prepared. After the files have been deposited and checked, replace it with an availability statement identifying the actual repository record, version, DOI, and access link.
 
-## Current GitHub repository release
+## Current repository status
 
-The project repository is currently available at:
+The project repository is available at:
 
 https://github.com/pradeeppololy-spec/FA-GGBS-Geopolymer-Concrete-ML
 
-The current GitHub release contains a preliminary, source-traceable Excel extraction and scripts for dataset auditing, response-specific CSV export, and exploratory RF/GPR validation. It is not yet the complete 265-observation GPC modelling dataset or the verified 326-entry inventory. Some response coverage is incomplete, and selected overlapping source-table entries require reconciliation against the original laboratory records. The current release also does not yet provide verified, complete implementations and outputs for all four analyses named in the manuscript-ready statement.
+The current GitHub repository contains a preliminary, source-traceable Excel extraction; dataset audit and response-export scripts; RF/GPR validation code for random 5-fold, LOMO, and LOFO evaluation; an RF permutation-sensitivity script; a seven-objective 28-day Pareto-sorting script; and a strict validator and schema for the complete 326-entry release.
 
-Accordingly, the current GitHub repository should be treated as a project workspace and preliminary reproducibility package, not as the completed public data deposit. Missing or untested values must not be imputed or fabricated to make the dataset appear complete. Response-specific extracts must remain traceable to their source worksheets until overlapping conditions and discrepancies have been resolved.
+The deposited workbook is not the complete 265-observation GPC modelling dataset or the verified 326-entry inventory. Some response coverage is incomplete. In particular, 16 of the 25 flexural-strength values in the current 28-day grid are not transcribed. Selected overlapping source-table entries also require reconciliation against the original laboratory records. The current repository therefore does not yet contain the data required to run every manuscript analysis to completion. The Pareto script intentionally stops when the seven-objective 25-row grid is incomplete or not source-verified.
 
-## Checklist before final publication
+The scripts are analysis implementations, not evidence that the full manuscript analysis has been reproduced. The permutation-sensitivity script follows the manuscript's within-LOMO-training-fold RF procedure; the Pareto script follows the stated seven objectives and dominance rule. Both require complete, source-verified input data. Missing or untested values have not been imputed or fabricated.
 
-- [ ] Reconcile the complete 265-observation GPC modelling dataset against the original laboratory records and source tables.
-- [ ] Verify the 326-entry inventory, including the GPC bond-strength and M45 OPC reference records, and document how each category is counted.
-- [ ] Resolve duplicate-condition discrepancies and document any exclusions or corrections.
-- [ ] Confirm that every modelled response has the required observations, units, predictors, group identifiers, and source provenance.
-- [ ] Complete and test the LOMO and LOFO validation scripts.
-- [ ] Complete and test the permutation-sensitivity analysis script.
-- [ ] Complete and test the 28-day non-dominated-sorting script, including the objective directions and treatment of constraints.
-- [ ] Run the scripts from a clean environment and check that the deposited outputs can be regenerated.
-- [ ] Add a data dictionary, software/dependency information, run instructions, and a record of random seeds and model settings.
-- [ ] Obtain any required institutional clearance for public release of the underlying laboratory records.
-- [ ] Create a versioned public archive (for example, a repository release linked to a DOI-minting archive), verify that the DOI resolves to the deposited version, and cite that DOI in the manuscript.
-- [ ] Replace the planned statement above with the final statement containing the actual repository name, DOI, version, and access link.
+## Required completion before publication
 
+1. Complete and reconcile the 265 GPC response observations against the original laboratory records.
+2. Verify the 15 GPC bond-strength entries and 46 M45 reference entries.
+3. Prepare the three source-traceable CSV files specified in `data/RELEASE_DATA_SCHEMA.md`.
+4. Run `python scripts/06_validate_complete_release.py` and resolve every validation error.
+5. Run the RF/GPR validation, permutation-sensitivity, and 28-day Pareto analyses on the final verified data; archive fold assignments, predictions, metrics, sensitivity outputs, Pareto fronts, warnings, and software metadata.
+6. Obtain any required institutional clearance for public release of the underlying laboratory records.
+7. Create a versioned public archive, verify its DOI, and cite the actual DOI and repository URL in the final manuscript.
+
+The current GitHub repository is a research workspace and preliminary reproducibility package, not yet the completed public data deposit.
