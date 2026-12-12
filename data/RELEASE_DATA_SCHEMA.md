@@ -66,3 +66,24 @@ Do not count a single multi-response experimental condition as one row in this
 long-format inventory: each response measurement is a separate property entry.
 Do not create row identifiers or source citations retrospectively without
 checking the original source record.
+
+## 4. `pareto_28day_candidate_grid.csv.gz` — exactly 25 rows
+
+This derived matrix contains one row for each measured 28-day composition × fibre combination and one column for each of the seven objective responses. It is pivoted from the long-format GPC response inventory and must reconcile to it exactly.
+
+Maximize:
+- `Compressive_strength_MPa`
+- `Split_tensile_strength_MPa`
+- `Flexural_strength_MPa`
+
+Minimize:
+- `RCPT_charge_C`
+- `Water_absorption_pct`
+- `Acid_attack_weight_loss_pct`
+- `Acid_attack_compressive_strength_loss_pct`
+
+The file currently contains thesis-transcribed candidate values and carries
+`verification_status=transcribed_thesis_table`. It is not a verified
+experimental grid. The Pareto script blocks it by default until all rows are
+marked `verified`; `--allow-unverified` is reserved for explicitly labelled
+exploratory checks.
