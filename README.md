@@ -1,58 +1,74 @@
-# Group-Aware Validation and Generalization Limits of Machine Learning Models for Steel Fibre Reinforced FA–GGBS Geopolymer Concrete
+# Group-aware validation and generalization limits of machine-learning models for steel-fibre-reinforced FA–GGBS geopolymer concrete
 
-## Research overview
+This repository accompanies the manuscript by B. Rajini, D. Neeraja, Pololy Pradeep Kumar, and M. Reddy Manju Bhargav.
 
-This repository accompanies the research manuscript:
+## Repository contents and current status
 
-**Group-Aware Validation and Generalization Limits of Machine Learning Models for Steel Fibre Reinforced Fly Ash–GGBS Geopolymer Concrete**
+**This is a reproducibility package in progress, not yet a complete reproduction of every manuscript result.** The repository contains a preliminary, source-traceable Excel extraction and response-specific CSV exports from that workbook. The workbook does not contain the complete 265-observation GPC modelling dataset described in the manuscript.
 
-The study examines Random Forest (RF) and Gaussian Process Regression (GPR) for steel-fibre-reinforced fly ash (FA)–ground granulated blast-furnace slag (GGBS) geopolymer concrete. It compares random 5-fold cross-validation with leave-one-composition-group-out (LOMO) and leave-one-fibre-level-out (LOFO) validation.
+The manuscript inventory reports 265 GPC observations across seven modelled responses, 15 GPC bond-strength observations, and 46 Portland-cement M45 reference entries (326 entries in the full inventory). The current workbook has partial coverage and known source-table discrepancies. The response CSVs therefore retain their source-sheet identity and provenance. They must not be combined across sheets without resolving duplicate-condition discrepancies against the original laboratory records.
 
-## Feature representation
+## Research scope
 
-The binary binder is represented using one composition coordinate:
-- GGBS replacement level (%)
-- Steel-fibre volume fraction (%)
-- Curing age (days)
+The study examines Random Forest (RF) and Gaussian Process Regression (GPR) for ambient-cured steel-fibre-reinforced fly ash (FA)–ground granulated blast-furnace slag (GGBS) geopolymer concrete.
 
-Fly ash is calculated as: **FA (%) = 100 − GGBS (%)**.
+The three model inputs are:
+- GGBS replacement level (%), with FA = 100 − GGBS;
+- steel-fibre volume fraction (%); and
+- curing age (days).
 
-## Models and analyses
+The Portland-cement M45 reference is descriptive only and is excluded from FA–GGBS composition-generalization models.
 
-1. Random Forest regression (300 trees; random state 42).
-2. Gaussian Process regression using an anisotropic RBF kernel with a white-noise component.
-3. Random 5-fold cross-validation.
-4. Leave-one-composition-group-out (LOMO) validation.
-5. Leave-one-fibre-level-out (LOFO) validation.
-6. Fold-wise permutation sensitivity analysis.
-7. Non-dominated sorting of the experimentally measured 28-day mixture–fibre grid.
+The manuscript compares:
+1. single shuffled 5-fold cross-validation (random_state = 42);
+2. leave-one-composition-group-out (LOMO); and
+3. leave-one-fibre-level-out (LOFO).
 
-## Dataset status
+RF uses 300 trees and random_state = 42, with remaining scikit-learn defaults. GPR uses an anisotropic RBF kernel with a WhiteKernel noise term, fold-wise input standardization, target normalization, and three optimizer restarts in cross-validation. GPR is more adaptive than fixed-parameter RF because it optimizes kernel hyperparameters within each training fold; comparisons should be interpreted with this asymmetry in mind.
 
-The manuscript reports a verified record of 326 entries: 265 geopolymer-concrete observations used in regression/sorting analyses, 15 geopolymer bond-strength observations, and 46 Portland-cement reference entries.
+## Data
 
-**The machine-readable dataset is not yet included in this repository.** Numerical tables will be transcribed and checked against the source records before release. No unreported or untested experimental values will be fabricated or imputed.
+- `data/FA_GGBS_Geopolymer_Concrete_Verified_Dataset_v1.xlsx` — preliminary workbook and its status notes.
+- `data/processed/` — response-specific CSV extracts, kept separate by source worksheet to avoid silently reconciling conflicting duplicate conditions.
+- `data/MODEL_INPUT_FORMAT.md` — required input schema and preparation rules.
+- `data/DATA_AVAILABILITY_STATEMENT.md` — accurate statement of the present public deposit.
 
-## Code status
+The 28-day grid has 25 rows, but the flexural-strength column has only nine transcribed values; 16 cells remain untranscribed. The other response sheets have separate age/fibre coverage. Selected multi-age strength entries are flagged for source verification, and bond-strength notes retain the distinction between rounded table values and the manuscript inventory. No missing value has been imputed, interpolated, or fabricated.
 
-The reproducible Python scripts are being prepared and will be added after implementation and testing against the verified machine-readable data. Until then, this repository is not a complete reproduction package.
+**Do not concatenate the 28-day grid with the 0%-fibre multi-age sheet or the RCPT/WA 28/56-day sheet until overlapping conditions have been reconciled against the source records.** The same principle applies to any other apparent duplicates.
 
-## Planned repository structure
+## Reproducibility workflow
 
-- `data/` — verified processed data and data dictionary.
-- `code/` — data preparation, RF/GPR models, validation, permutation analysis, and Pareto analysis.
-- `results/` — out-of-fold predictions and performance metrics.
-- `figures/` — plots generated by the scripts.
-- `requirements.txt` — tested Python dependencies.
+From the repository root:
 
-## Reproducibility and responsible use
+```bash
+python -m pip install -r requirements.txt
+python scripts/01_audit_dataset.py --input data/FA_GGBS_Geopolymer_Concrete_Verified_Dataset_v1.xlsx
+python scripts/03_export_response_datasets.py --input data/FA_GGBS_Geopolymer_Concrete_Verified_Dataset_v1.xlsx
+```
 
-Only measured and traceable source values will be included. Structural gaps in the experimental design will remain missing; predictions for untested fibre–age combinations will not be represented as experimental measurements.
+The export script writes separate CSV files under `data/processed/` and an export inventory. It preserves source-sheet, source-table, and data-status information.
 
-## Authors
+The model script requires a response-specific CSV with columns `GGBS_replacement_pct`, `Steel_fibre_volume_pct`, `Curing_age_days`, `Composition_Group`, and the selected response. Example exploratory run using the 28-day partial compressive-strength extract:
+
+```bash
+python scripts/02_train_models.py --input data/processed/28d_Grid__Compressive_strength_MPa.csv --target Compressive_strength_MPa --allow-preliminary
+```
+
+The `--allow-preliminary` flag is an explicit override for exploratory analysis only. It does not certify data completeness or source accuracy. Do not report such exploratory results as reproduction of the manuscript's full analysis.
+
+## Validation and interpretation limits
+
+- The five FA:GGBS composition groups are the independent composition units for LOMO.
+- The five fibre dosages are the grouping units for LOFO.
+- Random 5-fold CV estimates interpolation among already represented compositions; it does not establish unseen-composition generalization.
+- The manuscript reports only five independent composition groups, one random seed for random CV, and no confidence intervals or formal significance tests.
+- The RF/GPR comparison is asymmetric because RF settings are fixed while GPR kernel hyperparameters are optimized within each training fold.
+- Untested fibre–age combinations remain unobserved. Model predictions are not experimental measurements.
+- The manuscript notes that raw specimen-level readings and uniform replicate counts were not available in the source tables.
+
+## Authors and citation
 
 B. Rajini, D. Neeraja, Pololy Pradeep Kumar, and M. Reddy Manju Bhargav.
 
-## Citation
-
-Bibliographic details and a persistent repository release identifier will be added when confirmed.
+Please cite the associated manuscript when using the research design or reported findings. Add the final bibliographic citation and a persistent archive DOI when these are assigned. The GitHub repository URL alone is not a persistent versioned archive identifier.
