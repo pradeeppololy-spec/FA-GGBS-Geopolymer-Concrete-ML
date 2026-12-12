@@ -1,7 +1,5 @@
 numpy
 pandas
-scikit-learn
-scipy
+scikit-learn==1.8.0
+openpyxl
 matplotlib
-seaborn
-jupyter
