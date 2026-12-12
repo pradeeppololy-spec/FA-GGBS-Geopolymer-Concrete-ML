@@ -89,7 +89,12 @@ def main():
     raw = pd.DataFrame(all_rows)
     raw.to_csv(out / "permutation_sensitivity_raw.csv", index=False)
     fold_rows = raw[raw.partition.str.startswith("LOMO_fold")]
-    summary = (fold_rows.groupby("feature").delta_R2
+    # First average the 30 shuffles within each held-out-composition fold;
+    # then summarize those five fold-level means as mean ± SD across folds.
+    fold_means = (fold_rows.groupby(["partition", "feature"]).delta_R2
+                  .mean().reset_index(name="fold_mean_delta_R2"))
+    fold_means.to_csv(out / "permutation_sensitivity_lomo_fold_means.csv", index=False)
+    summary = (fold_means.groupby("feature").fold_mean_delta_R2
                .agg(mean_delta_R2="mean", sd_delta_R2="std", n="count").reset_index())
     summary.to_csv(out / "permutation_sensitivity_lomo_summary.csv", index=False)
     full = (raw[raw.partition.eq("full_data_descriptive_check")]
