@@ -5,7 +5,7 @@
 1. `01_audit_dataset.py` — audits the preliminary Excel workbook.
 2. `02_train_models.py` — RF/GPR random 5-fold, LOMO, and LOFO validation. Writes pooled and fold metrics, out-of-fold predictions, run metadata, and per-held-out-composition LOMO RMSE, MAE, and signed bias. By default, refuses data not marked `verified`.
 3. `03_export_response_datasets.py` — exports separate response-specific CSVs from the preliminary workbook without merging overlapping sheets.
-4. `04_permutation_sensitivity.py` — RF within-training-fold permutation sensitivity: 30 permutations per predictor in each LOMO training fold and a separate 50-repeat full-data descriptive check. Reports mean and SD decrease in training R². This is not test-set permutation importance or causal attribution.
+4. `04_permutation_sensitivity.py` — RF within-training-fold permutation sensitivity: 30 permutations per predictor in each LOMO training fold and a separate 50-repeat full-data descriptive check. First averages the 30 permutations within each LOMO fold, then reports mean ± SD across the five fold means. This is not test-set permutation importance or causal attribution.
 5. `05_pareto_sorting.py` — seven-objective non-dominated sorting of the 25-row 28-day grid. Accepts Excel or CSV/CSV.GZ and refuses unverified inputs by default.
 6. `06_validate_complete_release.py` — strict pre-publication check of 265 GPC model records, 15 GPC bond records, and 46 M45 reference records (326 total). It requires every row to be marked `verified`.
 7. `07_prepare_model_inputs.py` — creates one modelling CSV per response from the 265-row long-format GPC dataset. By default, requires verified rows; `--allow-transcribed` is for exploratory checks only.
