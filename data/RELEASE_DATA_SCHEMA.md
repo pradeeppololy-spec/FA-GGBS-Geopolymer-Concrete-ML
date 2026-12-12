@@ -1,10 +1,10 @@
 # Complete release data schema
 
-The manuscript inventory must be deposited as three source-traceable CSV files.
+The manuscript inventory is provided as three gzip-compressed, source-traceable CSV files. Load with pandas `read_csv(..., compression='infer')` or decompress with `gzip -dk`.
 These are **required release files**, not files that can be reconstructed by
 guessing missing values from the current partial workbook.
 
-## 1. `gpc_model_observations.csv` — exactly 265 rows
+## 1. `gpc_model_observations.csv.gz` — exactly 265 rows
 
 One row represents one measured GPC response at one mixture/fibre/age condition.
 Expected response counts:
@@ -33,13 +33,13 @@ Required columns:
 - `unit`: response unit.
 - `source_table`: original thesis/manuscript table identifier.
 - `source_page`: source page or table page, where available.
-- `verification_status`: must be `verified` for the final public release.
+- `verification_status`: current rows are `transcribed_thesis_table`; change to `verified` only after comparison with original laboratory records.
 - `verification_note`: discrepancy resolution, correction, or exclusion note.
 
 The combination of composition, fibre dosage, curing age, and response code
 must be unique unless the source explicitly documents separate measurements.
 
-## 2. `gpc_bond_strength.csv` — exactly 15 rows
+## 2. `gpc_bond_strength.csv.gz` — exactly 15 rows
 
 Required columns: `record_id`, `Mix_ID`, `FA_replacement_pct`,
 `GGBS_replacement_pct`, `Steel_fibre_volume_pct`, `Curing_age_days`,
@@ -48,7 +48,7 @@ Required columns: `record_id`, `Mix_ID`, `FA_replacement_pct`,
 `verification_note`. Bond strength is descriptive and is not one of the seven
 regression responses.
 
-## 3. `m45_reference_observations.csv` — exactly 46 rows
+## 3. `m45_reference_observations.csv.gz` — exactly 46 rows
 
 Required columns: `record_id`, `material_system` (must identify M45 OPC),
 `response_code` (one of `fc`, `fst`, `fflex`, `rcpt`, `wa`, `fb`),
