@@ -47,7 +47,7 @@ python scripts/01_audit_dataset.py
 python scripts/03_export_response_datasets.py --input data/FA_GGBS_Geopolymer_Concrete_Verified_Dataset_v1.xlsx
 ```
 
-The export script writes separate CSV files under `data/processed/` and an export inventory. These generated files are not currently committed as a separate complete data release. It preserves source-sheet, source-table, and data-status information.
+The export script writes separate CSV files under `data/processed/` and an export inventory. These are partial source-sheet extracts, not the complete 265-row modelling dataset. They are not merged because some source sheets overlap. Source-sheet, source-table, and data-status information is retained.
 
 The model script requires a response-specific CSV with columns `GGBS_replacement_pct`, `Steel_fibre_volume_pct`, `Curing_age_days`, `Composition_Group`, and the selected response. Example exploratory run using the 28-day partial compressive-strength extract:
 
@@ -72,3 +72,14 @@ The `--allow-preliminary` flag is an explicit override for exploratory analysis 
 B. Rajini, D. Neeraja, Pololy Pradeep Kumar, and M. Reddy Manju Bhargav.
 
 Please cite the associated manuscript when using the research design or reported findings. Add the final bibliographic citation and a persistent archive DOI when these are assigned. The GitHub repository URL alone is not a persistent versioned archive identifier.
+
+
+## Additional manuscript analyses
+
+```bash
+python scripts/04_permutation_sensitivity.py --input data/processed/RESPONSE.csv --target TARGET_COLUMN
+python scripts/05_pareto_sorting.py --input data/FA_GGBS_Geopolymer_Concrete_Verified_Dataset_v1.xlsx
+python scripts/06_validate_complete_release.py --data-dir data
+```
+
+Run permutation sensitivity separately for each complete, source-verified response dataset. Pareto sorting requires all 25 measured 28-day combinations with all seven objectives complete and source-verified. The release validator requires the three complete CSV files specified in `data/RELEASE_DATA_SCHEMA.md`. These checks are expected to stop on the current partial release; this is an intentional safeguard, not a successful full-data run.
