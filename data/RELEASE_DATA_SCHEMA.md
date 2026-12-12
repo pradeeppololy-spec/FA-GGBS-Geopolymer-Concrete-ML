@@ -1,0 +1,68 @@
+# Complete release data schema
+
+The manuscript inventory must be deposited as three source-traceable CSV files.
+These are **required release files**, not files that can be reconstructed by
+guessing missing values from the current partial workbook.
+
+## 1. `gpc_model_observations.csv` — exactly 265 rows
+
+One row represents one measured GPC response at one mixture/fibre/age condition.
+Expected response counts:
+
+| Response code | Response | Expected rows |
+|---|---|---:|
+| fc | Compressive strength | 40 |
+| fst | Split tensile strength | 40 |
+| fflex | Flexural strength | 25 |
+| rcpt | RCPT charge | 55 |
+| wa | Water absorption | 55 |
+| dm | Acid-attack weight loss | 25 |
+| dFc | Acid-attack compressive-strength loss | 25 |
+| | **Total** | **265** |
+
+Required columns:
+
+- `record_id`: unique stable identifier for this response observation.
+- `Mix_ID`: stable binder-composition identifier, shared across fibre levels and ages.
+- `FA_replacement_pct`, `GGBS_replacement_pct`: numeric percentages summing to 100.
+- `Steel_fibre_volume_pct`: measured fibre volume fraction.
+- `Curing_age_days`: measured curing age.
+- `response_code`: one of `fc`, `fst`, `fflex`, `rcpt`, `wa`, `dm`, `dFc`.
+- `response_name`: human-readable response name.
+- `value`: measured tabulated value; never imputed.
+- `unit`: response unit.
+- `source_table`: original thesis/manuscript table identifier.
+- `source_page`: source page or table page, where available.
+- `verification_status`: must be `verified` for the final public release.
+- `verification_note`: discrepancy resolution, correction, or exclusion note.
+
+The combination of composition, fibre dosage, curing age, and response code
+must be unique unless the source explicitly documents separate measurements.
+
+## 2. `gpc_bond_strength.csv` — exactly 15 rows
+
+Required columns: `record_id`, `Mix_ID`, `FA_replacement_pct`,
+`GGBS_replacement_pct`, `Steel_fibre_volume_pct`, `Curing_age_days`,
+`response_code` (must be `fb`), `response_name`, `value`, `unit`,
+`source_table`, `source_page`, `verification_status`, and
+`verification_note`. Bond strength is descriptive and is not one of the seven
+regression responses.
+
+## 3. `m45_reference_observations.csv` — exactly 46 rows
+
+Required columns: `record_id`, `material_system` (must identify M45 OPC),
+`response_code` (one of `fc`, `fst`, `fflex`, `rcpt`, `wa`, `fb`),
+`value`, `unit`, `source_table`, `source_page`, `verification_status`,
+and `verification_note`. Expected counts are 8 fc, 8 fst, 5 fflex, 11 RCPT,
+11 WA, and 3 bond-strength entries. These reference entries must not be added
+to the GPC regression dataset.
+
+## Inventory arithmetic
+
+`265 GPC model observations + 15 GPC bond-strength observations + 46 M45
+reference observations = 326 entries`.
+
+Do not count a single multi-response experimental condition as one row in this
+long-format inventory: each response measurement is a separate property entry.
+Do not create row identifiers or source citations retrospectively without
+checking the original source record.
