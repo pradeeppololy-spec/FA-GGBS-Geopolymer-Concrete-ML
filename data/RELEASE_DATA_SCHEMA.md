@@ -1,8 +1,7 @@
 # Complete release data schema
 
 The manuscript inventory is provided as three gzip-compressed, source-traceable CSV files. Load with pandas `read_csv(..., compression='infer')` or decompress with `gzip -dk`.
-These are **required release files**, not files that can be reconstructed by
-guessing missing values from the current partial workbook.
+These are the candidate source-transcribed files currently committed to the repository. They must not be treated as verified until source conflicts have been resolved against the original laboratory records.
 
 ## 1. `gpc_model_observations.csv.gz` — exactly 265 rows
 
@@ -50,10 +49,11 @@ regression responses.
 
 ## 3. `m45_reference_observations.csv.gz` — exactly 46 rows
 
-Required columns: `record_id`, `material_system` (must identify M45 OPC),
+Required columns: `record_id`, `Mix_ID` (M45_OPC), `material_system` (M45 OPC),
+`Steel_fibre_volume_pct`, `Curing_age_days`,
 `response_code` (one of `fc`, `fst`, `fflex`, `rcpt`, `wa`, `fb`),
-`value`, `unit`, `source_table`, `source_page`, `verification_status`,
-and `verification_note`. Expected counts are 8 fc, 8 fst, 5 fflex, 11 RCPT,
+`response_name`, `value`, `unit`, `source_table`, `source_page`,
+`verification_status`, and `verification_note`. Expected counts are 8 fc, 8 fst, 5 fflex, 11 RCPT,
 11 WA, and 3 bond-strength entries. These reference entries must not be added
 to the GPC regression dataset.
 
