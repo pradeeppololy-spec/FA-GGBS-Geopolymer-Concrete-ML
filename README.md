@@ -43,7 +43,7 @@ From the repository root:
 
 ```bash
 python -m pip install -r requirements.txt
-python scripts/01_audit_dataset.py --input data/FA_GGBS_Geopolymer_Concrete_Verified_Dataset_v1.xlsx
+python scripts/01_audit_dataset.py
 python scripts/03_export_response_datasets.py --input data/FA_GGBS_Geopolymer_Concrete_Verified_Dataset_v1.xlsx
 ```
 
