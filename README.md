@@ -4,7 +4,7 @@ This repository accompanies the manuscript by B. Rajini, D. Neeraja, Pololy Prad
 
 ## Repository contents and current status
 
-**This is a reproducibility package in progress, not yet a complete reproduction of every manuscript result.** The repository contains a preliminary, source-traceable Excel extraction and response-specific CSV exports from that workbook. The workbook does not contain the complete 265-observation GPC modelling dataset described in the manuscript.
+**This is a reproducibility package in progress, not yet a complete reproduction of every manuscript result.** The repository contains a preliminary, source-traceable Excel extraction and a script that generates separate response-specific CSV files from that workbook. The workbook does not contain the complete 265-observation GPC modelling dataset described in the manuscript.
 
 The manuscript inventory reports 265 GPC observations across seven modelled responses, 15 GPC bond-strength observations, and 46 Portland-cement M45 reference entries (326 entries in the full inventory). The current workbook has partial coverage and known source-table discrepancies. The response CSVs therefore retain their source-sheet identity and provenance. They must not be combined across sheets without resolving duplicate-condition discrepancies against the original laboratory records.
 
@@ -29,7 +29,7 @@ RF uses 300 trees and random_state = 42, with remaining scikit-learn defaults. G
 ## Data
 
 - `data/FA_GGBS_Geopolymer_Concrete_Verified_Dataset_v1.xlsx` — preliminary workbook and its status notes.
-- `data/processed/` — response-specific CSV extracts, kept separate by source worksheet to avoid silently reconciling conflicting duplicate conditions.
+- `data/processed/` — instructions for generating response-specific CSV extracts locally; outputs remain separate by source worksheet to avoid silently reconciling conflicting duplicate conditions.
 - `data/MODEL_INPUT_FORMAT.md` — required input schema and preparation rules.
 - `data/DATA_AVAILABILITY_STATEMENT.md` — accurate statement of the present public deposit.
 
@@ -47,7 +47,7 @@ python scripts/01_audit_dataset.py
 python scripts/03_export_response_datasets.py --input data/FA_GGBS_Geopolymer_Concrete_Verified_Dataset_v1.xlsx
 ```
 
-The export script writes separate CSV files under `data/processed/` and an export inventory. It preserves source-sheet, source-table, and data-status information.
+The export script writes separate CSV files under `data/processed/` and an export inventory. These generated files are not currently committed as a separate complete data release. It preserves source-sheet, source-table, and data-status information.
 
 The model script requires a response-specific CSV with columns `GGBS_replacement_pct`, `Steel_fibre_volume_pct`, `Curing_age_days`, `Composition_Group`, and the selected response. Example exploratory run using the 28-day partial compressive-strength extract:
 
