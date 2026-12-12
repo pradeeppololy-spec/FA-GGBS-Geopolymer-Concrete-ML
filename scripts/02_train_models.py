@@ -129,7 +129,7 @@ def make_models() -> dict[str, object]:
     rf = RandomForestRegressor(
         n_estimators=300,
         random_state=42,
-        n_jobs=-1,
+        n_jobs=None,
     )
 
     # Feature scaling is fitted inside each training fold through the Pipeline.
