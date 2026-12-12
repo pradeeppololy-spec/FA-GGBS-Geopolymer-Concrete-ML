@@ -168,10 +168,12 @@ def evaluate_scheme(
     splits: list[tuple[np.ndarray, np.ndarray]],
     scheme: str,
     model_name: str,
-) -> tuple[dict, list[dict]]:
+    groups: pd.Series | None = None,
+) -> tuple[dict, list[dict], list[dict]]:
     y_true_all: list[float] = []
     y_pred_all: list[float] = []
     fold_rows: list[dict] = []
+    prediction_rows: list[dict] = []
 
     for fold_number, (train_idx, test_idx) in enumerate(splits, start=1):
         estimator = clone(model)
@@ -185,16 +187,37 @@ def evaluate_scheme(
         y_true_all.extend(y_true.tolist())
         y_pred_all.extend(y_pred.tolist())
 
+        heldout_labels = (
+            sorted(set(groups.iloc[test_idx].astype(str)))
+            if groups is not None else []
+        )
+        heldout_label = ";".join(heldout_labels)
         fold_result = {
             "model": model_name,
             "validation": scheme,
             "fold": fold_number,
+            "heldout_group": heldout_label,
             "n_train": int(len(train_idx)),
             "n_test": int(len(test_idx)),
             **metrics(y_true, y_pred),
             "warnings": " | ".join(str(item.message) for item in caught),
         }
         fold_rows.append(fold_result)
+        for local_position, row_index in enumerate(test_idx):
+            prediction_rows.append({
+                "model": model_name,
+                "validation": scheme,
+                "fold": fold_number,
+                "row_index": int(row_index),
+                "heldout_group": (
+                    str(groups.iloc[row_index]) if groups is not None else ""
+                ),
+                "y_true": float(y_true[local_position]),
+                "y_pred": float(y_pred[local_position]),
+                "residual_true_minus_pred": float(
+                    y_true[local_position] - y_pred[local_position]
+                ),
+            })
 
     pooled = {
         "model": model_name,
@@ -202,7 +225,7 @@ def evaluate_scheme(
         "n_observations": int(len(y_true_all)),
         **metrics(np.asarray(y_true_all), np.asarray(y_pred_all)),
     }
-    return pooled, fold_rows
+    return pooled, fold_rows, prediction_rows
 
 
 def main() -> int:
@@ -232,21 +255,50 @@ def main() -> int:
 
     pooled_rows: list[dict] = []
     fold_rows: list[dict] = []
+    prediction_rows: list[dict] = []
     for model_name, model in make_models().items():
         for scheme_name, split_list in schemes.items():
-            pooled, folds = evaluate_scheme(
-                model, X, y, split_list, scheme_name, model_name
+            group_values = (
+                data[GROUP_COLUMN] if scheme_name == "LOMO_composition"
+                else data[FIBRE_COLUMN] if scheme_name == "LOFO_fibre_dosage"
+                else None
+            )
+            pooled, folds, predictions = evaluate_scheme(
+                model, X, y, split_list, scheme_name, model_name, group_values
             )
             pooled_rows.append(pooled)
             fold_rows.extend(folds)
+            prediction_rows.extend(predictions)
 
     stem = input_path.stem
     pooled_path = output_dir / f"{stem}_{args.target}_pooled_metrics.csv"
     folds_path = output_dir / f"{stem}_{args.target}_fold_metrics.csv"
     metadata_path = output_dir / f"{stem}_{args.target}_run_metadata.json"
+    predictions_path = output_dir / f"{stem}_{args.target}_oof_predictions.csv"
+    group_metrics_path = output_dir / f"{stem}_{args.target}_lomo_group_metrics.csv"
 
     pd.DataFrame(pooled_rows).to_csv(pooled_path, index=False)
     pd.DataFrame(fold_rows).to_csv(folds_path, index=False)
+    prediction_frame = pd.DataFrame(prediction_rows)
+    prediction_frame.to_csv(predictions_path, index=False)
+    lomo_predictions = prediction_frame[
+        prediction_frame["validation"].eq("LOMO_composition")
+    ]
+    group_rows = []
+    for (model_name, group_name), part in lomo_predictions.groupby(
+        ["model", "heldout_group"]
+    ):
+        group_rows.append({
+            "model": model_name,
+            "heldout_composition": group_name,
+            "n_test": int(len(part)),
+            "RMSE": float(np.sqrt(mean_squared_error(part.y_true, part.y_pred))),
+            "MAE": float(mean_absolute_error(part.y_true, part.y_pred)),
+            "signed_bias_true_minus_pred": float(
+                np.mean(part.y_true - part.y_pred)
+            ),
+        })
+    pd.DataFrame(group_rows).to_csv(group_metrics_path, index=False)
 
     metadata = {
         "input_file": str(input_path),
@@ -279,6 +331,8 @@ def main() -> int:
     print("Completed model evaluation.")
     print(f"Pooled metrics: {pooled_path}")
     print(f"Fold metrics:   {folds_path}")
+    print(f"OOF predictions:{predictions_path}")
+    print(f"LOMO group metrics: {group_metrics_path}")
     print(f"Run metadata:   {metadata_path}")
     print("\nPooled out-of-fold metrics:")
     print(pd.DataFrame(pooled_rows).to_string(index=False))
