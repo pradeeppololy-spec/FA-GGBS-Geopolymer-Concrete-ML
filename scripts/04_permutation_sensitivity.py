@@ -57,6 +57,10 @@ def main():
             "verify|discrepancy|not verified|unverified")
         if flagged.any():
             raise ValueError(f"{int(flagged.sum())} rows require source verification.")
+    if "verification_status" in data and not a.allow_preliminary:
+        not_verified = ~data.verification_status.fillna("").astype(str).str.lower().eq("verified")
+        if not_verified.any():
+            raise ValueError(f"{int(not_verified.sum())} rows are not independently verified.")
     data = data[required].copy()
     for c in FEATURES + [a.target]:
         data[c] = pd.to_numeric(data[c], errors="coerce")
