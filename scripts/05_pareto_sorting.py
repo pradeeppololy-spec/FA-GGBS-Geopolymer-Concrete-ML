@@ -52,7 +52,11 @@ def main():
     p.add_argument("--allow-unverified", action="store_true",
                    help="Override source-status gate for a clearly labelled exploratory run.")
     a = p.parse_args()
-    data = pd.read_excel(a.input, sheet_name=a.sheet)
+    input_path = Path(a.input)
+    if input_path.suffix.lower() in {".csv", ".gz"}:
+        data = pd.read_csv(input_path, compression="infer")
+    else:
+        data = pd.read_excel(input_path, sheet_name=a.sheet)
     missing_cols = [c for c in KEYS + OBJECTIVES if c not in data]
     if missing_cols:
         raise ValueError(f"Missing required columns: {missing_cols}")
@@ -70,6 +74,11 @@ def main():
     if missing.any():
         raise ValueError("Incomplete seven-objective grid; missing values: " +
                          str(missing[missing > 0].to_dict()))
+    if "verification_status" in data and not a.allow_unverified:
+        status = data.verification_status.fillna("").astype(str).str.strip().str.lower()
+        good = status.eq("verified")
+        if not good.all():
+            raise ValueError(f"{int((~good).sum())} rows are not independently verified; sorting blocked.")
     if "Data_status" in data and not a.allow_unverified:
         status = data.Data_status.fillna("").astype(str).str.strip().str.lower()
         good = status.eq("verified") | status.str.startswith("verified;")
