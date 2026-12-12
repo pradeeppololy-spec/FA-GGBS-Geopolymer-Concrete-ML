@@ -7,6 +7,7 @@
 3. `03_export_response_datasets.py` — exports separate response-specific CSVs by source worksheet without merging overlapping tables.
 4. `04_permutation_sensitivity.py` — RF within-training-fold permutation sensitivity, following manuscript Section 3.7: 30 permutations per feature in each four-composition LOMO training partition and a separate 50-repeat full-data descriptive check. Reports mean and SD of decrease in training R². This is not test-set permutation importance or causal attribution.
 5. `05_pareto_sorting.py` — deterministic seven-objective non-dominated sorting of the measured 25-row 28-day grid. It refuses incomplete or unverified inputs by default.
+6. `06_validate_complete_release.py` — strict pre-publication check of the 265 GPC model records, 15 GPC bond records, and 46 M45 reference records (326 total), including response counts, required provenance fields, and verification flags.
 
 ## Run commands
 
