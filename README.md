@@ -4,7 +4,7 @@ This repository accompanies the manuscript by B. Rajini, D. Neeraja, Pololy Prad
 
 ## Repository contents and current status
 
-**This is a reproducibility package in progress, not yet a complete reproduction of every manuscript result.** The repository contains a preliminary, source-traceable Excel extraction and a script that generates separate response-specific CSV files from that workbook. The workbook does not contain the complete 265-observation GPC modelling dataset described in the manuscript.
+**This is a reproducibility package in progress, not yet a complete reproduction of every manuscript result.** The repository contains a preliminary, source-traceable Excel extraction; response-specific export and audit scripts; RF/GPR random, LOMO and LOFO validation; an RF permutation-sensitivity script; a seven-objective Pareto-sorting script; and a strict 326-entry release validator. The workbook does not contain the complete 265-observation GPC modelling dataset described in the manuscript.
 
 The manuscript inventory reports 265 GPC observations across seven modelled responses, 15 GPC bond-strength observations, and 46 Portland-cement M45 reference entries (326 entries in the full inventory). The current workbook has partial coverage and known source-table discrepancies. The response CSVs therefore retain their source-sheet identity and provenance. They must not be combined across sheets without resolving duplicate-condition discrepancies against the original laboratory records.
 
